@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+<title>Pagella di fine stage — Giovanni</title>
+<style>
+  :root {
+    --carta:    #faf8f2;
+    --inchiostro: #1c1a17;
+    --penna:    #23408e;
+    --timbro:   #b3282d;
+    --riga:     #c9c4b8;
+    --nota:     #6e6a60;
+    --verde:    #008C45;
+    --rosso:    #CD212A;
+  }
+  /* Documento ufficiale: la carta resta carta anche col tema scuro — scelta deliberata */
+  html { background: #33312c; }
+  body {
+    font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+    color: var(--inchiostro);
+    margin: 0;
+    padding: 28px 12px 60px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .foglio {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--carta);
+    border: 1px solid #8f8a7d;
+    outline: 4px solid var(--carta);
+    outline-offset: -9px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    padding: 34px 28px 42px;
+    position: relative;
+  }
+  .tricolore { display: flex; height: 6px; margin: -34px -28px 28px; }
+  .tricolore span { flex: 1; }
+  .tricolore span:nth-child(1) { background: var(--verde); }
+  .tricolore span:nth-child(2) { background: #f4f1e8; border-top: 1px solid var(--riga); }
+  .tricolore span:nth-child(3) { background: var(--rosso); }
+
+  .ente { text-align: center; }
+  .ente .nome { font-size: 15px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; }
+  .ente .sezione { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--nota); margin-top: 4px; }
+  .ente .modulo { font-family: 'Courier New', monospace; font-size: 11px; color: var(--nota); margin-top: 10px; }
+  h1 {
+    text-align: center; font-size: clamp(26px, 6vw, 34px); font-weight: 700;
+    letter-spacing: .04em; margin: 22px 0 4px; text-wrap: balance;
+  }
+  .sottotitolo { text-align: center; font-style: italic; font-size: 14.5px; color: var(--nota); margin-bottom: 26px; }
+
+  .anagrafica {
+    border-top: 1px solid var(--inchiostro); border-bottom: 1px solid var(--inchiostro);
+    padding: 12px 2px; display: grid; gap: 7px; font-size: 14px; margin-bottom: 30px;
+  }
+  .anagrafica div { display: flex; gap: 8px; flex-wrap: wrap; }
+  .anagrafica .campo { text-transform: uppercase; font-size: 11px; letter-spacing: .1em; color: var(--nota); flex: 0 0 auto; padding-top: 3px; }
+  .anagrafica .valore { font-family: 'Courier New', monospace; font-weight: 700; color: var(--penna); }
+
+  .titolo-sezione {
+    text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 700;
+    text-align: center; margin: 0 0 6px;
+  }
+  .titolo-sezione::after { content: ""; display: block; width: 54px; border-bottom: 2px solid var(--inchiostro); margin: 8px auto 0; }
+  .avvertenza { text-align: center; font-size: 12px; font-style: italic; color: var(--nota); margin-bottom: 18px; }
+
+  .materie { display: grid; }
+  .materia { padding: 14px 2px; border-bottom: 1px solid var(--riga); }
+  .materia:last-child { border-bottom: 1px solid var(--inchiostro); }
+  .materia .testata { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+  .materia .nome-materia { font-weight: 700; font-size: 15.5px; }
+  .materia .voto { font-family: 'Courier New', monospace; font-weight: 700; font-size: 17px; color: var(--penna); white-space: nowrap; }
+  .materia .giudizio { font-size: 13.5px; color: #444036; margin-top: 5px; line-height: 1.55; max-width: 60ch; }
+
+  .media { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 2px 0; }
+  .media .etichetta { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; }
+  .media .valore { font-family: 'Courier New', monospace; font-weight: 700; font-size: 21px; color: var(--penna); }
+
+  .note {
+    margin: 34px 0 0; padding: 18px 20px;
+    border: 1px solid var(--riga); background: #f4f1e8;
+    font-size: 14.5px; line-height: 1.65; font-style: italic;
+  }
+  .note .titoletto { font-style: normal; text-transform: uppercase; font-size: 11px; letter-spacing: .16em; color: var(--nota); margin-bottom: 8px; }
+
+  .chiusura { margin-top: 36px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; position: relative; }
+  .data-firma { font-size: 13.5px; }
+  .data-firma .firma { font-family: 'Segoe Script', 'Brush Script MT', cursive; font-size: 30px; color: var(--penna); margin-top: 6px; transform: rotate(-3deg); display: inline-block; }
+  .timbro {
+    border: 3px double var(--timbro); color: var(--timbro);
+    text-transform: uppercase; font-weight: 700; letter-spacing: .14em;
+    font-size: 15px; text-align: center; line-height: 1.35;
+    padding: 10px 18px; border-radius: 6px;
+    transform: rotate(-8deg); opacity: .82;
+    -webkit-mask-image: radial-gradient(circle at 30% 60%, black 55%, rgba(0,0,0,.55) 100%);
+            mask-image: radial-gradient(circle at 30% 60%, black 55%, rgba(0,0,0,.55) 100%);
+  }
+  .timbro small { display: block; font-size: 10px; letter-spacing: .2em; }
+
+  .emergenza { margin-top: 44px; text-align: center; }
+  .emergenza .istruzione { text-transform: uppercase; font-size: 11px; letter-spacing: .16em; color: var(--nota); margin-bottom: 10px; }
+  #bottone {
+    font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: .06em;
+    color: #fff; background: var(--timbro); border: none; border-radius: 8px;
+    padding: 14px 26px; cursor: pointer; box-shadow: 0 4px 0 #7e1c20;
+  }
+  #bottone:active { transform: translateY(3px); box-shadow: 0 1px 0 #7e1c20; }
+  #bottone:focus-visible { outline: 3px solid var(--penna); outline-offset: 3px; }
+  #uscita {
+    font-family: 'Courier New', monospace; font-weight: 700; font-size: clamp(20px, 5.5vw, 30px);
+    color: var(--timbro); min-height: 44px; margin-top: 18px; letter-spacing: .04em;
+  }
+  #contatore { font-size: 12px; color: var(--nota); font-style: italic; }
+  .legge { font-size: 11px; color: var(--nota); font-style: italic; margin-top: 6px; }
+
+  @keyframes scossa {
+    0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); }
+  }
+  .scossa { animation: scossa .35s ease; }
+  @media (prefers-reduced-motion: reduce) { .scossa { animation: none; } }
+  @media (max-width: 480px) {
+    .foglio { padding: 30px 18px 36px; }
+    .tricolore { margin: -30px -18px 24px; }
+  }
+</style>
+
+<div class="foglio">
+  <div class="tricolore"><span></span><span></span><span></span></div>
+
+  <div class="ente">
+    <div class="nome">Brightside Capital</div>
+    <div class="sezione">Direzione Risorse Umane · Sezione Inesistente</div>
+    <div class="modulo">MOD. 730-BIS/PIZZA · RILASCIATO IN UNICA COPIA NON RICHIESTA</div>
+  </div>
+
+  <h1>Pagella di Fine Stage</h1>
+  <p class="sottotitolo">con valore legale pari a zero, con valore affettivo non quantificabile</p>
+
+  <div class="anagrafica">
+    <div><span class="campo">Il candidato</span> <span class="valore">GIOVANNI, IN ARTE «GL9»</span></div>
+    <div><span class="campo">Periodo</span> <span class="valore">GIUGNO/LUGLIO 2026</span></div>
+    <div><span class="campo">Sede d'esame</span> <span class="valore">UFFICIO, ZONA FORNO PIZZA</span></div>
+  </div>
+
+  <p class="titolo-sezione">Valutazione delle materie</p>
+  <p class="avvertenza">voti espressi in trentesimi, come da tradizione accademica italiana</p>
+
+  <div class="materie">
+    <div class="materia">
+      <div class="testata"><span class="nome-materia">Smadonnamento tecnico, indirizzo veneto</span><span class="voto">27</span></div>
+      <p class="giudizio">Formato dai migliori maestri veneti sulla piazza. In netta crescita, ma ancora tanto da imparare: il vocabolario c'è, la cadenza arriverà. I maestri confidano che con l'esercizio quotidiano il candidato possa un giorno raggiungere il loro livello.</p>
+    </div>
+    <div class="materia">
+      <div class="testata"><span class="nome-materia">Scienze dell'alimentazione (pizza)</span><span class="voto">30 e lode</span></div>
+      <p class="giudizio">Quantità consumata: dato secretato. Costanza ammirevole, nessun segno di cedimento nemmeno nelle settimane più intense. Si segnala la totale assenza di sensi di colpa.</p>
+    </div>
+    <div class="materia">
+      <div class="testata"><span class="nome-materia">Educazione fisica: calcetto</span><span class="voto">9 *</span></div>
+      <p class="giudizio">Noto negli spogliatoi come <strong>GL9</strong>. Bomber di razza: media gol contestata dalla difesa avversaria, confermata dal diretto interessato. Esultanze già collaudate anche in ufficio. <em>* è il numero di maglia, non il voto: non fa media.</em></p>
+    </div>
+    <div class="materia">
+      <div class="testata"><span class="nome-materia">Sfruttamento industriale dell'AI</span><span class="voto">30</span></div>
+      <p class="giudizio">Ha fatto scrivere a Claude circa 18 milioni di parole in due mesi, l'equivalente di 227 romanzi. Claude ha chiesto il TFR. La richiesta è stata respinta.</p>
+    </div>
+    <div class="materia">
+      <div class="testata"><span class="nome-materia">Finanza vera (UCITS, fondi, lettere dei gestori)</span><span class="voto">18</span></div>
+      <p class="giudizio">Promosso col minimo sindacale. La piattaforma comunque è costruita, documentata e consegnata: d'ora in poi, se si rompe, non è più un problema del candidato. Auguri ad Alan.</p>
+    </div>
+  </div>
+
+  <div class="media">
+    <span class="etichetta">Media finale</span>
+    <span class="valore">26,3/30: lode saltata, colpa della finanza</span>
+  </div>
+
+  <div class="note">
+    <div class="titoletto">Note della commissione (l'unica parte seria)</div>
+    Fuori dal personaggio: grazie a tutti, due mesi volati tra UCITS, pizza e lezioni di veneto avanzato.
+    Ho imparato cose che porterò con me per il resto della mia carriera finanziaria (spero lunga),
+    specialmente le smadonne, che sfrutterò nel futuro.
+    Non potevo immaginarmi un primo stage meglio di così. Ci vediamo presto. - GL9
+  </div>
+
+  <div class="chiusura">
+    <div class="data-firma">
+      Lì, 31 luglio 2026<br>
+      <span class="firma">Giovanni</span>
+    </div>
+    <div class="timbro">Approvato<small>con lode e affetto</small></div>
+  </div>
+
+  <div class="emergenza">
+    <p class="istruzione">In caso di emergenza premere</p>
+    <button id="bottone" type="button">🔴 GENERATORE DI SMADONNE</button>
+    <div id="uscita" aria-live="polite"></div>
+    <p class="legge">testo censurato ai sensi dell'art. 724 c.p. — la commissione declina ogni responsabilità</p>
+    <p id="contatore"></p>
+  </div>
+</div>
+
+<script>
+  const SMADONNE = [
+    "OSTREGA!",
+    "ORPO!",
+    "BOIA D'UN MONDO LADRO!",
+    "PORCO ***!",
+    "MADO***A ***ATA!",
+    "CAN DE L'OSTREGA!",
+    "***OCANE!",
+    "PORCA ***ONNA!",
+    "OSTIA!",
+    "DIO ***NARO!",
+    "SACRAB***O!",
+    "PORCO **O E ***ATO!"
+  ];
+  let conta = 0, ultima = -1;
+  const uscita = document.getElementById("uscita");
+  const contatore = document.getElementById("contatore");
+  document.getElementById("bottone").addEventListener("click", () => {
+    let i;
+    do { i = Math.floor(Math.random() * SMADONNE.length); } while (i === ultima);
+    ultima = i;
+    uscita.textContent = SMADONNE[i];
+    uscita.classList.remove("scossa");
+    void uscita.offsetWidth;
+    uscita.classList.add("scossa");
+    conta++;
+    contatore.textContent = "smadonne generate oggi: " + conta + (conta >= 10 ? " — livello veneto raggiunto 🏆" : "");
+  });
+</script>
