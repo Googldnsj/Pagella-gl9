@@ -99,28 +99,6 @@
   }
   .timbro small { display: block; font-size: 10px; letter-spacing: .2em; }
 
-  .emergenza { margin-top: 44px; text-align: center; }
-  .emergenza .istruzione { text-transform: uppercase; font-size: 11px; letter-spacing: .16em; color: var(--nota); margin-bottom: 10px; }
-  #bottone {
-    font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: .06em;
-    color: #fff; background: var(--timbro); border: none; border-radius: 8px;
-    padding: 14px 26px; cursor: pointer; box-shadow: 0 4px 0 #7e1c20;
-  }
-  #bottone:active { transform: translateY(3px); box-shadow: 0 1px 0 #7e1c20; }
-  #bottone:focus-visible { outline: 3px solid var(--penna); outline-offset: 3px; }
-  #uscita {
-    font-family: 'Courier New', monospace; font-weight: 700; font-size: clamp(20px, 5.5vw, 30px);
-    color: var(--timbro); min-height: 44px; margin-top: 18px; letter-spacing: .04em;
-  }
-  #contatore { font-size: 12px; color: var(--nota); font-style: italic; }
-  .legge { font-size: 11px; color: var(--nota); font-style: italic; margin-top: 6px; }
-
-  @keyframes scossa {
-    0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px); }
-    40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); }
-  }
-  .scossa { animation: scossa .35s ease; }
-  @media (prefers-reduced-motion: reduce) { .scossa { animation: none; } }
   @media (max-width: 480px) {
     .foglio { padding: 30px 18px 36px; }
     .tricolore { margin: -30px -18px 24px; }
@@ -192,39 +170,4 @@
     <div class="timbro">Approvato<small>con lode e affetto</small></div>
   </div>
 
-  <div class="emergenza">
-    <p class="istruzione">In caso di emergenza premere</p>
-    <button id="bottone" type="button">🔴 GENERATORE DI BIASTEME</button>
-    <div id="uscita" aria-live="polite"></div>
-    <p class="legge">testo NON censurato, in aperta violazione dell'art. 724 c.p. — la commissione declina ogni responsabilità</p>
-    <p id="contatore"></p>
-  </div>
 </div>
-
-<script>
-  const SMADONNE = [
-    "DIO CANE!",
-    "PORCO DIO!",
-    "PORCA MADONNA!",
-    "DIO BOIA!",
-    "DIO BESTIA!",
-    "DIO LADRO!",
-    "DIO LATTE!",
-    "DIO STRONZO!",
-    "MADONNA PUTTANA!"
-  ];
-  let conta = 0, ultima = -1;
-  const uscita = document.getElementById("uscita");
-  const contatore = document.getElementById("contatore");
-  document.getElementById("bottone").addEventListener("click", () => {
-    let i;
-    do { i = Math.floor(Math.random() * SMADONNE.length); } while (i === ultima);
-    ultima = i;
-    uscita.textContent = SMADONNE[i];
-    uscita.classList.remove("scossa");
-    void uscita.offsetWidth;
-    uscita.classList.add("scossa");
-    conta++;
-    contatore.textContent = "biasteme generate oggi: " + conta + (conta >= 10 ? " · livello veneto raggiunto 🏆" : "");
-  });
-</script>
